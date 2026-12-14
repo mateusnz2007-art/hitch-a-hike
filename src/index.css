@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Leaflet container fills its wrapper */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #aadaff;
+  font-family: inherit;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255,255,255,0.7);
+}
+
+/* Custom driver marker */
+.driver-marker {
+  background: #fff;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  width: 34px !important;
+  height: 34px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  box-shadow: 0 3px 10px rgba(16,40,28,0.25);
+  transition: transform 0.15s ease;
+}
+.driver-marker:hover {
+  transform: scale(1.12);
+}
+.driver-marker.selected {
+  box-shadow: 0 0 0 4px rgba(58,140,98,0.25), 0 3px 10px rgba(16,40,28,0.25);
+}
+
+/* Custom node marker */
+.node-marker {
+  background: #1f5a3f;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  width: 12px !important;
+  height: 12px !important;
+  box-shadow: 0 1px 4px rgba(16,40,28,0.3);
+}
+
+/* Thin scrollbar for panels */
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(58,140,98,0.3); border-radius: 99px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
