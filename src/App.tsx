@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAppData } from '@/hooks/useAppData';
 import { useToast } from '@/hooks/useToast';
+import { nodeName } from '@/lib/graph';
 import AuthView from '@/views/AuthView';
 import MapTab from '@/views/MapTab';
 import DriveTab from '@/views/DriveTab';
@@ -53,9 +54,15 @@ export default function App() {
   const sos = async () => {
     location.href = 'tel:111';
     try {
-      const o = store.offers[currentUid];
+      // A driver has their own offer. A rider is on someone else's offer, so look
+      // up the accepted request first. Without this the message said "unknown".
+      const accepted = Object.values(store.requests).find(
+        (r) => r.rider === currentUid && r.status === 'accepted'
+      );
+      const o = store.offers[currentUid] ?? (accepted?.offer ? store.offers[accepted.offer] : undefined);
+      const place = o ? nodeName(o.path[Math.min(o.idx | 0, o.path.length - 1)]) : 'unknown';
       await navigator.clipboard.writeText(
-        `I need help. Trip location: ${o ? o.path[o.idx | 0] : 'unknown'} - tracking via Hitch a Hike`
+        `I need help. Trip location: ${place} - tracking via Hitch a Hike`
       );
       show('Trip link copied. Send it to a contact');
     } catch {
